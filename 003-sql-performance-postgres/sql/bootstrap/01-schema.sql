@@ -1,0 +1,13 @@
+CREATE TABLE customers (
+  id BIGSERIAL PRIMARY KEY,
+  email TEXT NOT NULL UNIQUE,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE orders (
+  id BIGSERIAL PRIMARY KEY,
+  customer_id BIGINT NOT NULL REFERENCES customers(id),
+  status VARCHAR(20) NOT NULL,
+  total_amount NUMERIC(10, 2) NOT NULL CHECK (total_amount >= 0),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
